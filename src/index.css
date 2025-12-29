@@ -1,0 +1,380 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paddock Parking Design System
+   Light theme with Navy Blue and Golden Amber brand colors
+   Inspired by off-tint.com structure
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core brand colors - Light theme */
+    --background: 0 0% 100%;
+    --foreground: 210 29% 24%;
+    
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 210 29% 24%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 29% 24%;
+    
+    /* Primary - Navy Blue (#2B4257) */
+    --primary: 210 35% 25%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Light gray sections */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 210 29% 24%;
+    
+    /* Muted - Soft backgrounds */
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 15% 50%;
+    
+    /* Accent - Golden Amber (#E6A030) */
+    --accent: 38 78% 55%;
+    --accent-foreground: 210 35% 15%;
+    
+    /* Highlight - Magenta/Pink for keywords */
+    --highlight: 330 80% 55%;
+    --highlight-foreground: 0 0% 100%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders and inputs */
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 38 78% 55%;
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 210 35% 25%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 38 78% 55%;
+    --sidebar-primary-foreground: 210 35% 15%;
+    --sidebar-accent: 210 35% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 210 35% 35%;
+    --sidebar-ring: 38 78% 55%;
+    
+    /* Custom gradients */
+    --gradient-navy: linear-gradient(135deg, hsl(210 35% 25%), hsl(210 35% 18%));
+    --gradient-gold: linear-gradient(135deg, hsl(38 78% 55%), hsl(38 90% 45%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 97%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -5px hsl(210 35% 25% / 0.1);
+    --shadow-card: 0 10px 40px -10px hsl(210 35% 25% / 0.15);
+    --shadow-button: 0 4px 14px 0 hsl(38 78% 55% / 0.35);
+    --shadow-glow: 0 0 30px hsl(38 78% 55% / 0.3);
+  }
+
+  .dark {
+    --background: 210 35% 12%;
+    --foreground: 0 0% 98%;
+    
+    --card: 210 35% 15%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 210 35% 15%;
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: 0 0% 98%;
+    --primary-foreground: 210 35% 12%;
+    
+    --secondary: 210 35% 18%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 210 35% 18%;
+    --muted-foreground: 210 15% 60%;
+    
+    --accent: 38 78% 55%;
+    --accent-foreground: 210 35% 12%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 210 35% 22%;
+    --input: 210 35% 22%;
+    --ring: 38 78% 55%;
+    
+    --sidebar-background: 210 35% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 38 78% 55%;
+    --sidebar-primary-foreground: 210 35% 10%;
+    --sidebar-accent: 210 35% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 210 35% 18%;
+    --sidebar-ring: 38 78% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero section styling */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  /* Navy section styling */
+  .navy-section {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  /* Golden accent elements */
+  .gold-accent {
+    color: hsl(var(--accent));
+  }
+  
+  /* Highlight text (pink/magenta for keywords) */
+  .highlight-text {
+    color: hsl(var(--highlight));
+  }
+  
+  /* Card with hover effect */
+  .hover-card {
+    @apply transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .hover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+  
+  /* Golden CTA button */
+  .btn-gold {
+    @apply bg-accent text-accent-foreground font-semibold;
+    box-shadow: var(--shadow-button);
+  }
+  
+  .btn-gold:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+  
+  /* Glass card effect */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-border/50;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  /* Stat counter styling */
+  .stat-number {
+    @apply text-4xl md:text-5xl font-bold;
+    color: hsl(var(--accent));
+  }
+  
+  /* Link underline animation */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  
+  .link-underline::after {
+    content: '';
+    @apply absolute w-full h-0.5 bottom-0 left-0 origin-bottom-right;
+    background: hsl(var(--accent));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom-left;
+  }
+  
+  /* Checkmark with gold accent */
+  .check-gold {
+    @apply flex items-center gap-3;
+  }
+  
+  .check-gold svg {
+    color: hsl(var(--accent));
+    flex-shrink: 0;
+  }
+}
+
+@layer utilities {
+  /* Animation delays */
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+  
+  /* Section padding */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+  
+  /* Container max-width */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Shimmer animation */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 1.5s ease-in-out;
+  }
+  
+  .group:hover .group-hover\:animate-shimmer {
+    animation: shimmer 1.5s ease-in-out;
+  }
+  
+  /* Pulse slow animation */
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.05);
+    }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+  
+  /* Glow border on hover */
+  .glow-border {
+    position: relative;
+  }
+  
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+  
+  /* Text gradient animation */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  /* Magnetic hover */
+  .magnetic {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  /* Ripple effect */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .ripple::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, hsl(var(--accent) / 0.3) 10%, transparent 10%);
+    transform: scale(10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.3s;
+  }
+  
+  .ripple:active::after {
+    transform: scale(0);
+    opacity: 1;
+    transition: 0s;
+  }
+  
+  /* Scan line effect */
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+  
+  .scan-line::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      hsl(var(--accent) / 0.1) 50%,
+      transparent 100%
+    );
+    transform: translateY(-100%);
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  
+  .scan-line:hover::before {
+    animation: scan 0.8s ease-in-out;
+    opacity: 1;
+  }
+}
